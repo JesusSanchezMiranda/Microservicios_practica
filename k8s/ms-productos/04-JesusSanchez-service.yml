@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: ms-productos
+  namespace: ms-productos
+spec:
+  selector:
+    app: ms-productos
+  type: ClusterIP
+  ports:
+    - port: 9091
+      targetPort: 9091

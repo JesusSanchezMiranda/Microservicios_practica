@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ms-pedidos
+  namespace: ms-pedidos
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ms-pedidos
+  template:
+    metadata:
+      labels:
+        app: ms-pedidos
+    spec:
+      containers:
+        - name: ms-pedidos
+          image: jesusmiguelsanchez/ms-pedidos:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 9092
+          envFrom:
+            - configMapRef:
+                name: ms-pedidos-config
+          env:
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: ms-pedidos-secret
+                  key: db-username
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: ms-pedidos-secret
+                  key: db-password

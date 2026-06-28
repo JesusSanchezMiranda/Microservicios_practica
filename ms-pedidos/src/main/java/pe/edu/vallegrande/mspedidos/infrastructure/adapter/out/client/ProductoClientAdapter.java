@@ -12,7 +12,7 @@ public class ProductoClientAdapter implements IProductoClientPort {
 
     private final WebClient webClient;
 
-    public ProductoClientAdapter(@Value("${servicios.productos-url}")String baseUrl) {
+    public ProductoClientAdapter(@Value("${servicios.productos-url}") String baseUrl) {
         this.webClient = WebClient.builder()
                 .baseUrl(baseUrl)
                 .build();
@@ -20,11 +20,17 @@ public class ProductoClientAdapter implements IProductoClientPort {
 
     @Override
     public Mono<Producto> findById(Long id) {
-        return null;
+        return webClient.get()
+                .uri("/api/productos/{id}", id)
+                .retrieve()
+                .bodyToMono(Producto.class);
     }
 
     @Override
     public Mono<Producto> decreaseStock(Long id, Integer quantity) {
-        return null;
+        return webClient.patch()
+                .uri("/api/productos/{id}/decreaseStock?quantity={quantity}", id, quantity)
+                .retrieve()
+                .bodyToMono(Producto.class);
     }
 }

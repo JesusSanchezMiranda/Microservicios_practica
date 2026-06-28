@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ms-productos-config
+  namespace: ms-productos
+data:
+  SERVER_PORT: "9091"
+  DB_HOST: "ep-gentle-hall-atxkkz1j-pooler.c-9.us-east-1.aws.neon.tech"
+  DB_PORT: "5432"
+  DB_NAME: "neondb"
+  DB_SSL_MODE: "require"

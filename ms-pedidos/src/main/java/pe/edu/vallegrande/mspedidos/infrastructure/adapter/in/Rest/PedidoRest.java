@@ -32,7 +32,6 @@ public class PedidoRest {
     }
 
     // @PutMapping
-
     @PatchMapping("/{id}/cancel")
     public Mono<Pedido> cancel(@PathVariable Long id) {
         return servicePort.cancel(id);
